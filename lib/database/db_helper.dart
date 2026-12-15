@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 
@@ -46,7 +48,7 @@ class DatabaseHelper {
     }
   }
 
-  Future?> loginUser(String email, String password) async {
+  Future<Map<String, Object?>?> loginUser(String email, String password) async {
     final db = await instance.database;
     final result = await db.query(
       'users',
